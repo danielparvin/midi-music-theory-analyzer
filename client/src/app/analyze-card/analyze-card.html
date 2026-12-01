@@ -1,0 +1,12 @@
+<section class="card">
+    <app-upload-form
+        [heading]="heading()"
+        [busy]="analysis.busy()"
+        [error]="analysis.error()"
+        (fileChosen)="analyzeFile($event)"
+    />
+    <p class="demo">
+        <em>Or</em> analyze
+        <button type="button" [disabled]="analysis.busy()" (click)="analyzeDemo()">Row, Row, Row Your Boat</button> as a four-part canon!
+    </p>
+</section>

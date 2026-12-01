@@ -1,0 +1,27 @@
+.choices {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.choice {
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;;
+    transition: border-color 120ms;
+}
+
+.choice:hover {
+    border-color: var(--brand);
+    color: inherit;
+}
+
+.choice p {
+    flex-grow: 1;
+}
+
+.go {
+    color: var(--brand);
+    font-weight: 600;;
+}

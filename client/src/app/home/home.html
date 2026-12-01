@@ -1,0 +1,33 @@
+<section class="choices">
+    <a class="card choice" routerLink="/counterpoint">
+        <h2>Counterpoint</h2>
+        <p>How do the voices move against each other: in the same direction, in opposite directions, or not at all?</p>
+        <span class="go">Analyze counterpoint &rarr;</span>
+    </a>
+    <a class="card choice" routerLink="/dissonance">
+        <h2>Dissonance</h2>
+        <p>When do the notes that sound together clash, when do they blend, and when is there silence?</p>
+        <span class="go">Analyze dissonance &rarr;</span>
+    </a>
+</section>
+
+<hr/>
+
+<article class="info">
+    <figure>
+        <img src="images/midi-visualization.png" width="200" height="139" alt="A visual representation of a MIDI file"/>
+        <figcaption>Visualization of a MIDI file</figcaption>
+    </figure>
+
+    <h3>What is this tool?</h3>
+    <p>
+        This tool performs music theory analyses on the musical "voices" within a MIDI file. A MIDI file
+        contains information about the musical notes played at specific times. It specifies when each note
+        occurs throughout a piece of music. Although MIDI is not an audio file format, you can play MIDI files
+        on a computer and on many electronic keyboards.
+    </p>
+    <p>
+        Your results are saved in this browser, so you can come back to them from the
+        <a routerLink="/history">History</a> page. They are not kept on the server.
+    </p>
+</article>

@@ -1,0 +1,25 @@
+@if (saved(); as saved) {
+    <h2 class="page-title">{{labels[saved.kind]}} Analysis</h2>
+    <p class="page-subtitle">Saved {{saved.savedAt | date: 'medium'}}</p>
+    @switch(saved.kind) {
+        @case ('counterpoint') {
+            <app-counterpoint-results [summary]="saved.summary" />
+        }
+        @case ('dissonance') {
+            <app-dissonance-results [summary]="saved.summary" />
+        }
+    }
+
+    <p class="page-actions">
+        <a [routerLink]="['/', saved.kind]">Analyze another file</a> &middot;
+        <a routerLink="/history">See all saved analyses</a>
+    </p>
+} @else {
+    <section class="card">
+        <h2>This analysis isn't saved in this browser.</h2>
+        <p>
+            It may have been removed, or it may have been made in a different browser. Saved analyses stay in the browser that made them.
+        </p>
+        <p class="page-actions"><a routerLink="/history">See all saved analyses</a></p>
+    </section>
+}

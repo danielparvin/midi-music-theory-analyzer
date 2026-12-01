@@ -1,0 +1,84 @@
+@for (warning of summary().warnings; track warning) {
+    <p class="alert alert-warning" role="status">{{warning}}</p>
+}
+
+<section class="overview">
+    <div class="card files">
+        <h3>Files analyzed</h3>
+        <ul>
+            @for (filename of summary().fileNames; track filename) {
+                <li>{{filename}}</li>
+            }
+        </ul>
+    </div>
+
+    <figure class="card totals">
+        @if (totalTicks() > 0) {
+            <app-donut-chart
+                [series]="series"
+                [values]="totals()"
+                description="Donut chart of how much of the music is dissonant, consonant, in unison, and silent."
+            />
+        }
+        <div>
+            <figcaption>Share of the Music</figcaption>
+            <ul class="legend">
+                @for (item of series; track item.key; let index = $index) {
+                    <li>
+                        <span class="swatch" [style.background]="item.color"></span>"
+                        <span>{{item.label}}: <strong>{{percentage(totals()[index]) | number: '1.2-2'}}%</strong></span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </figure>
+</section>
+
+<hr />
+
+<section class="card">
+    <h3>Dissonance Over the Length of the Music</h3>
+    @if (totalTicks() > 0) {
+        <ul class="legend legend-row">
+            @for (item of series; track item.key) {
+                <li><span class="swatch" [style.background]="item.color"></span>{{item.label}}</li>
+            }
+        </ul>
+        <app-bar-chart
+            [series]="series"
+            [labels]="binLabels()"
+            [values]="binShares()"
+            [stacked]="true"
+            valueTitle="% of Time"
+            description="Stacked bar chart of dissonance, consonance, unison, and silence by percentage of total length. A table of the same data follows."
+        />
+        <details>
+            <summary>View as a table</summary>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">% Total Length</th>
+                            @for (item of series; track item.key) {
+                                <th scope="col">{{item.label}}</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (label of binLabels(); track label; let bin = $index) {
+                            <tr>
+                                <th scope="row">{{label}}%</th>
+                                @for (shares of binShares(); track $index) {
+                                    <td>{{shares[bin] | number: '1.1-1'}}%</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+        <button type="button" class="download" (click)="downloadCsv()">Download CSV Report</button>
+    } @else {
+        <p class="empty">Nothing was found to analyze. The MIDI files contain no notes or other timed events.</p>
+    }
+</section>

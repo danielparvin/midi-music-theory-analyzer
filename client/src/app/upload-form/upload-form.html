@@ -1,0 +1,15 @@
+<h2>{{heading()}}</h2>
+@if (error(); as message) {
+    <p class="alert alert-danger" role="alert">{{message}}</p>
+}
+<label class="drop-target" [class.busy]="busy()">
+    <input type="file" name="file" accept=".mid,.midi,.zip" [disabled]="busy()" (change)="onFileChosen($event)" />
+    <span class="prompt" aria-live="polite">
+        @if (busy()) {
+            Analyzing&hellip;
+        } @else {
+            <strong>Choose a file</strong> or drag it here
+        }
+    </span>
+    <span class="hint">.mid, .midi, or zip &middot; up to 128KB</span>
+</label>

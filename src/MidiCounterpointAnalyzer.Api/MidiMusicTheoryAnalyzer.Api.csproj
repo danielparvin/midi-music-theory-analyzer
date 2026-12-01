@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ClientRoot>$(MSBuildThisFileDirectory)..\..\client\</ClientRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\row-your-boat.mid" LogicalName="row-your-boat.mid" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Melanchall.DryWetMidi.Nativeless" Version="8.0.3" />
+  </ItemGroup>
+
+  <!-- `dotnet publish` builds the Angular client and serves it from wwwroot, so production runs on one origin. -->
+  <Target Name="PublishAngularClient" AfterTargets="ComputeFilesToPublish">
+    <Exec WorkingDirectory="$(ClientRoot)" Command="npm ci" />
+    <Exec WorkingDirectory="$(ClientRoot)" Command="npm run build" />
+    <ItemGroup>
+      <ClientDistFiles Include="$(ClientRoot)dist\client\browser\**" />
+      <ResolvedFileToPublish Include="@(ClientDistFiles)" Exclude="@(ResolvedFileToPublish)">
+        <RelativePath>wwwroot\%(RecursiveDir)%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+      </ResolvedFileToPublish>
+    </ItemGroup>
+  </Target>
+
+</Project>

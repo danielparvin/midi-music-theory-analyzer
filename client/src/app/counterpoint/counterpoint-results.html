@@ -1,0 +1,85 @@
+@for (warning of summary().warnings; track warning) {
+    <p class="alert alert-warning" role="status">{{warning}}</p>
+}
+
+<section class="overview">
+    <div class="card files">
+        <h3>Files analyzed</h3>
+        <ul>
+            @for (filename of summary().fileNames; track filename) {
+                <li>{{filename}}</li>
+            }
+        </ul>
+    </div>
+
+    <figure class="card totals">
+        @if (totalEvents() > 0) {
+            <app-donut-chart
+                [series]="series"
+                [values]="totals()"
+                description="Donutchart of contrapuntal motion events."
+            />
+        }
+        <div>
+            <figcaption>All Motion Events</figcaption>
+            <ul class="legend">
+                @for (item of series; track item.key) {
+                    <li>
+                        <span class="swatch" [style.background]="item.color"></span>
+                        <span>
+                            {{item.label}}: <strong>{{summary().totals[item.key]}}</strong>({{percentage(summary().totals[item.key]) | number: '1.2-2'}}%)
+                        </span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </figure>
+</section>
+
+<hr/>
+
+<section class="card">
+    <h3>Frequency of Contrapuntal Motion Events</h3>
+    @if (hasHistogramEvents()) {
+        <ul class="legend legend-row">
+            @for (item of series; track item.key) {
+                <li><span class="swatch" [style.background]="item.color"></span>{{item.label}}</li>
+            }
+        </ul>
+        <app-bar-chart
+            [series]="series"
+            [labels]="binLabels()"
+            [values]="binValues()"
+            valueTitle="Number of Events"
+            description="Histogram of contrapuntal motion events by percentage of total length. A table of the same data follows."
+        />
+        <details>
+            <summary>View as a table</summary>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">% Total Length</th>
+                            @for (item of series; track item.key) {
+                                <th scope="col">{{item.label}}</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (bin of summary().histogram; track bin.start) {
+                            <tr>
+                                <th scope="row">{{bin.start}}&ndash;{{bin.end}}%</th>
+                                @for (item of series; track item.key) {
+                                    <td>{{bin[item.key]}}</td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </details>
+        <button type="button" class="download" (click)="downloadCsv()">Download CSV Report</button>
+    } @else {
+        <p class="empty">No motion events were found. Counterpoint needs at least two tracks that change notes at the same time.</p>
+    }
+</section>

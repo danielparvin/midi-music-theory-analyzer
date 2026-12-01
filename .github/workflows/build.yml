@@ -1,0 +1,31 @@
+name: Build and test
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Test the API
+        run: dotnet test MidiCounterpointAnalyzer.slnx
+      - name: Install client packages
+        working-directory: client
+        run: npm ci
+      - name: Test the client
+        working-directory: client
+        run: npm test -- --watch=false
+      - name: Build the client
+        working-directory: client
+        run: npm run build

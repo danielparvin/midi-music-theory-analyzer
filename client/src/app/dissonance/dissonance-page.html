@@ -1,0 +1,28 @@
+<app-analyze-card kind="dissonance"/>
+<hr/>
+<article class="info">
+    <h3>What is dissonance?</h3>
+    <p>
+        Notes that sound at the same time can blend smoothly or clash. Notes that clash are "dissonant," and notes that blend are "consonant."
+        Composers use dissonance to build tension and consonance to release it, so knowing where the dissonance falls says a lot about the shape of a piece.
+    </p>
+
+    <h3>How does this tool measure it?</h3>
+    <p>
+        The tool combines the notes of every track and looks at which notes sound together at each moment,
+        ignoring which octave they are in. Each moment is one of four things:
+    </p>
+    <ol>
+        <li><u>Silence</u>: nothing is sounding.</li>
+        <li><u>Unison</u>: one note is sounding, or the same note in several octaves.</li>
+        <li>
+        <u>Dissonance</u>: at least two of the notes are a second apart. Because octaves are ignored, this
+        includes sevenths and ninths.
+        </li>
+        <li><u>Consonance</u>: several different notes are sounding and none of them are a second apart.</li>
+    </ol>
+    <p>
+        This is a deliberately simple rule. In particular, it counts the tritone as consonant, and it treats
+        percussion tracks like any other instrument.
+    </p>
+</article>

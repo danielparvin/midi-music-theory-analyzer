@@ -1,0 +1,22 @@
+<h2 class="page-title">History</h2>
+<p class="page-subtitle">Analyses saved in this browser</p>
+
+@if (history.entries().length > 0) {
+    <ul class="entries">
+        @for (entry of history.entries(); track entry.id) {
+            <li class="card entry">
+                <a class="files" [routerLink]="['/history', entry.id]">{{entry.summary.fileNames.join(', ')}}</a>
+                <span class="kind" [class]="entry.kind">{{labels[entry.kind]}}</span>
+                <time [attr.datetime]="entry.savedAt">{{entry.savedAt | date: 'medium'}}</time>
+                <button type="button" (click)="history.remove(entry.id)">Remove<span class="visually-hidden"> {{entry.summary.fileNames.join(', ')}}</span></button>
+            </li>
+        }
+    </ul>
+    <p class="page-actions"><button type="button" (click)="history.clear()">Remove all</button></p>
+} @else {
+    <section class="card">
+        <p class="empty">
+            Nothing is saved yet. Analyze a file for <a routerLink="/counterpoint">counterpoint</a> or <a routerLink="/dissonance">dissonance</a> and it will appear here.
+        </p>
+    </section>
+}

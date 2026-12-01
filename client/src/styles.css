@@ -1,0 +1,291 @@
+:root {
+  --brand: #1b66d6;
+  --brand-dark: #154fa8;
+  --brand-tint: #eaf2ff;
+  --ink: #212934;
+  --ink-muted: #5a6573;
+  --page: #f5f6f8;
+  --surface: #ffffff;
+  --line: #dfe3e8;
+  --danger: #b3261e;
+  --danger-tint: #fdecea;
+  --warning: #7a5200;
+  --warning-tint: #fff5e0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  font-weight: 650;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--brand);
+}
+
+a:hover {
+  color: var(--brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* The double rule and treble clef are the app's signature divider. */
+hr {
+  border: none;
+  border-top: 3px double var(--brand);
+  height: 5px;
+  margin: 2rem 0;
+  overflow: visible;
+  text-align: center;
+}
+
+hr::after {
+  background: var(--page);
+  color: var(--brand);
+  content: '\01D11E';
+  padding: 0 6px;
+  position: relative;
+  top: -15px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 6%);
+  padding: 1.5rem;
+}
+
+.alert {
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  padding: 0.65rem 1rem;
+}
+
+.alert-danger {
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.alert-warning {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.info figure {
+  float: right;
+  margin: 0 0 1rem 1.5rem;
+}
+
+.info img {
+  border-radius: 8px;
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+.info figcaption {
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  text-align: center;
+}
+
+.info h3:not(:first-of-type) {
+  margin-top: 1.5rem;
+}
+
+.info ol {
+  margin: 0 0 1rem;
+}
+
+/* Shared by the pages that show results. */
+
+.page-title {
+  text-align: center;
+}
+
+.page-subtitle {
+  color: var(--ink-muted);
+  margin-top: -0.25rem;
+  text-align: center;
+}
+
+.page-actions {
+  margin: 1.5rem 0 0;
+  text-align: center;
+}
+
+.overview {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.files ul {
+  list-style-type: '\1D160';
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding-left: 1.5rem;
+}
+
+.files li {
+  padding-left: 4px;
+}
+
+.totals {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  margin: 0;
+}
+
+.totals figcaption {
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend li {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.legend-row {
+  flex-flow: row wrap;
+  gap: 0.3rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.swatch {
+  border-radius: 3px;
+  display: inline-block;
+  flex: none;
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.empty {
+  color: var(--ink-muted);
+}
+
+.download {
+  background: none;
+  border: none;
+  color: var(--brand);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-weight: 600;
+  margin: 1rem auto 0;
+  text-decoration: underline;
+}
+
+.download:hover {
+  color: var(--brand-dark);
+}
+
+details {
+  margin-top: 1rem;
+}
+
+summary {
+  color: var(--brand);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.table-scroll {
+  margin-top: 0.5rem;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+}
+
+th:first-child {
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .info figure {
+    float: none;
+    margin: 0 auto 1rem;
+    width: fit-content;
+  }
+}
