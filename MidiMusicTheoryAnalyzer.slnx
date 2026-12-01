@@ -1,11 +1,12 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="Dockerfile.vercel" />
     <File Path="LICENSE" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
-    <Project Path="src/MidiCounterpointAnalyzer.Api/MidiMusicTheoryAnalyzer.Api.csproj" />
+    <Project Path="src/MidiMusicTheoryAnalyzer.Api/MidiMusicTheoryAnalyzer.Api.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/MidiCounterpointAnalyzer.Tests/MidiMusicTheorytAnalyzer.Tests.csproj" />
