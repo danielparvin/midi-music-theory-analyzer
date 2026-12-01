@@ -19,7 +19,7 @@ jobs:
           cache: npm
           cache-dependency-path: client/package-lock.json
       - name: Test the API
-        run: dotnet test MidiCounterpointAnalyzer.slnx
+        run: dotnet test MidiMusicTheoryAnalyzer.slnx
       - name: Install client packages
         working-directory: client
         run: npm ci
